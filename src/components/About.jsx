@@ -16,9 +16,10 @@ function AnimatedStat({ stat, index }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.3 });
   const [displayValue, setDisplayValue] = useState(0);
+  const isText = Boolean(stat.textValue);
 
   useEffect(() => {
-    if (!inView) return;
+    if (!inView || isText) return;
     const duration = 1200;
     const startTime = performance.now();
 
@@ -34,7 +35,7 @@ function AnimatedStat({ stat, index }) {
     raf = requestAnimationFrame(step);
 
     return () => cancelAnimationFrame(raf);
-  }, [inView, stat.value]);
+  }, [inView, isText, stat.value]);
 
   const Icon = STAT_ICONS[stat.id] || Target;
 
@@ -50,10 +51,20 @@ function AnimatedStat({ stat, index }) {
       <div className="absolute right-3 top-3 text-crimson-neon/25 transition-colors group-hover:text-crimson-neon/60">
         <Icon className="h-5 w-5" />
       </div>
-      <div className="font-display text-3xl font-extrabold tabular-nums text-white sm:text-4xl">
-        {stat.prefix || ''}
-        {displayValue}
-        <span className="text-crimson-neon">{stat.suffix || ''}</span>
+      <div
+        className={`font-display font-extrabold tabular-nums text-white ${
+          isText ? 'text-2xl sm:text-3xl text-crimson-glow' : 'text-3xl sm:text-4xl'
+        }`}
+      >
+        {isText ? (
+          stat.textValue
+        ) : (
+          <>
+            {stat.prefix || ''}
+            {displayValue}
+            <span className="text-crimson-neon">{stat.suffix || ''}</span>
+          </>
+        )}
       </div>
       <div className="mt-2 font-heading text-xs font-semibold uppercase tracking-wider text-white/90">
         {stat.label}

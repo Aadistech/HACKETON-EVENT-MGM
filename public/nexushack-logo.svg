@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <linearGradient id="crimsonGrad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff3352"/>
+      <stop offset="50%" stop-color="#ff1f3d"/>
+      <stop offset="100%" stop-color="#880c1f"/>
+    </linearGradient>
+    <linearGradient id="darkCore" x1="30" y1="20" x2="170" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#191118"/>
+      <stop offset="100%" stop-color="#050507"/>
+    </linearGradient>
+    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Outer subtle cyber ring segments -->
+  <path d="M100 6 L128 6 M152 19 L174 36 M192 66 L194 94 M190 128 L178 154 M100 194 L72 194 M48 181 L26 164 M8 134 L6 106 M10 72 L22 46"
+        stroke="#ff1f3d" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/>
+
+  <!-- Outer Hex Frame (HEXZENTECH) -->
+  <polygon points="100,16 173,58 173,142 100,184 27,142 27,58"
+           fill="url(#darkCore)" stroke="url(#crimsonGrad)" stroke-width="4" filter="url(#neonGlow)"/>
+
+  <!-- Inner Chamfered Hex -->
+  <polygon points="100,30 160,65 160,135 100,170 40,135 40,65"
+           fill="none" stroke="#ff1f3d" stroke-width="1.5" stroke-opacity="0.45" stroke-dasharray="10 6"/>
+
+  <!-- Corner circuit nodes -->
+  <circle cx="100" cy="16" r="4" fill="#ff3352"/>
+  <circle cx="173" cy="58" r="3.5" fill="#ff3352"/>
+  <circle cx="173" cy="142" r="3.5" fill="#ff3352"/>
+  <circle cx="100" cy="184" r="4" fill="#ff3352"/>
+  <circle cx="27" cy="142" r="3.5" fill="#ff3352"/>
+  <circle cx="27" cy="58" r="3.5" fill="#ff3352"/>
+
+  <!-- Stylized Cyber "N" / Nexus Core -->
+  <path d="M64 138 V62 L78 62 L122 118 V62 H136 V138 H122 L78 82 V138 Z"
+        fill="url(#crimsonGrad)" filter="url(#neonGlow)"/>
+
+  <!-- Slash Energy Accent -->
+  <path d="M52 108 L148 84" stroke="#ffffff" stroke-width="2" stroke-opacity="0.35" stroke-linecap="round"/>
+  <path d="M58 62 L64 62 M136 138 L142 138" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.85"/>
+
+  <!-- Central Node Pulse Dots -->
+  <circle cx="100" cy="100" r="4.5" fill="#ffffff" fill-opacity="0.95"/>
+  <circle cx="100" cy="100" r="9" stroke="#ff3352" stroke-width="1.5" stroke-opacity="0.7"/>
+
+  <!-- Horizontal glitch bars -->
+  <rect x="44" y="96" width="14" height="3" fill="#ff1f3d" fill-opacity="0.8"/>
+  <rect x="142" y="101" width="14" height="3" fill="#ff1f3d" fill-opacity="0.8"/>
+</svg>

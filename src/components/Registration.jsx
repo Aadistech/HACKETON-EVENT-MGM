@@ -84,6 +84,31 @@ export default function Registration({ onRegisterClick }) {
                 })}
               </div>
 
+              {/* Fee Tiers Breakdown */}
+              {registration.feeTiers && registration.feeTiers.length > 0 && (
+                <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                  {registration.feeTiers.map((tier) => (
+                    <div
+                      key={tier.format}
+                      className="clip-corner-sm relative overflow-hidden border border-crimson-neon/35 bg-obsidian/90 p-4 transition-colors hover:border-crimson-neon"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-[10px] uppercase tracking-widest text-crimson-glow">
+                          {tier.tag}
+                        </span>
+                        <span className="font-mono text-[10px] text-muted">{tier.members}</span>
+                      </div>
+                      <div className="mt-1.5 font-heading text-sm font-bold uppercase text-white">
+                        {tier.format}
+                      </div>
+                      <div className="mt-1 font-display text-2xl font-extrabold text-white">
+                        {tier.fee}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
               {/* Action Buttons */}
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <button

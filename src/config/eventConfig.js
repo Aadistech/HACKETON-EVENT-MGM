@@ -1,48 +1,45 @@
 /**
  * ============================================================================
- * CENTRAL EVENT CONFIGURATION
+ * CENTRAL EVENT CONFIGURATION — NEXUSHACK 2027 (1.0)
  * ============================================================================
  * Update this single file to customize every section of the hackathon portal.
- * All placeholder values are clearly marked so they can be swapped cleanly
- * when official college, event, problem statement, and sponsor details arrive.
  */
 
-// Central Google Form Registration URL — replace with your live form link
+// Central Google Form Registration URL — replace with your live Google Form link
 export const GOOGLE_FORM_URL = 'ADD_GOOGLE_FORM_LINK_HERE';
 
 export const eventConfig = {
   // --------------------------------------------------------------------------
-  // 1. BRAND & IDENTITY (Placeholder)
+  // 1. BRAND & IDENTITY
   // --------------------------------------------------------------------------
   identity: {
-    eventName: 'EVENT_NAME',
+    eventName: 'NEXUSHACK',
     year: '2027',
-    edition: 'EDITION 01',
-    shortCode: 'EVN // 27',
+    edition: 'EDITION 1.0',
+    shortCode: 'NXH // 1.0',
     tagline: 'INNOVATE. BUILD. BREAKTHROUGH.',
     subtitle:
-      'A high-intensity collegiate hackathon where student innovators transform bold ideas into real-world engineering solutions.',
-    collegeName: '[COLLEGE_NAME_PLACEHOLDER]',
-    departmentName: '[DEPARTMENT_NAME_PLACEHOLDER]',
-    organizingCommittee: '[ORGANIZING_COMMITTEE_PLACEHOLDER]',
-    location: '[CITY, STATE — VENUE_PLACEHOLDER]',
-    collegeLogoUrl: '', // Leave empty to render the futuristic geometric placeholder emblem
-    eventLogoText: 'EV',
-    statusBadge: 'REGISTRATIONS OPENING SOON // SAMPLE BUILD',
+      'Step into the arena at NEXUSHACK 2027 — a high-energy collegiate hackathon hosted by HEXZENTECH where FY, SY, and TY builders turn bold ideas into working solutions under live competition pressure.',
+    collegeName: 'MGM College of CS and IT',
+    departmentName: 'Department of CS & IT',
+    organizingCommittee: 'HEXZENTECH Club',
+    location: 'First Floor, Lab 2 • Kamothe, Sector 1, Maharashtra',
+    collegeLogoUrl: '/nexushack-logo.svg',
+    eventLogoText: 'NX',
+    statusBadge: 'NEXUSHACK 1.0 // REGISTRATIONS OPENING SOON',
   },
 
   // --------------------------------------------------------------------------
-  // 2. DATES & COUNTDOWN TARGET
+  // 2. DATES & COUNTDOWN TARGET (Update exact event date when finalized)
   // --------------------------------------------------------------------------
   dates: {
-    // ISO 8601 format with timezone offset (used by live countdown timer)
     eventStartISO: '2027-03-19T09:00:00+05:30',
-    eventEndISO: '2027-03-20T18:00:00+05:30',
-    displayDateRange: '[MONTH DD–DD, 2027]',
-    durationLabel: '30 Hours',
-    registrationDeadline: '[MONTH DD, 2027 • 11:59 PM IST]',
-    venue: '[MAIN AUDITORIUM & INNOVATION LAB, CAMPUS_PLACEHOLDER]',
-    mode: 'Hybrid (Online Screening + Offline Finale)',
+    eventEndISO: '2027-03-19T18:00:00+05:30',
+    displayDateRange: 'DATES TO BE ANNOUNCED • 2027',
+    durationLabel: 'TBA (On-Campus)',
+    registrationDeadline: 'TO BE ANNOUNCED',
+    venue: 'First Floor, Lab 2 — MGM College of CS and IT, Kamothe, Sector 1, Maharashtra',
+    mode: 'Offline (On-Campus at Lab 2)',
   },
 
   // --------------------------------------------------------------------------
@@ -66,572 +63,490 @@ export const eventConfig = {
     url: GOOGLE_FORM_URL,
     buttonLabel: 'Register Your Team',
     guidelinesAnchor: '#rules',
-    status: 'Placeholder Link Configured',
-    eligibility:
-      'Open to undergraduate and postgraduate students from recognized colleges and universities with a valid student ID.',
-    teamSize: '2 to 4 Members per Team (Sample)',
-    individualAllowed: 'No solo participation — teams must have at least 2 members (Sample).',
-    fee: '[₹0 / ₹XXX PER TEAM — PLACEHOLDER]',
-    deadline: '[MONTH DD, 2027 • 11:59 PM IST]',
+    status: 'Google Form Link Pending',
+    eligibility: 'Exclusively open to FY, SY, and TY students with a valid college ID card.',
+    teamSize: 'Single (1) • Duo (2) • Quad (4)',
+    individualAllowed: 'Solo participation is allowed along with Duo (2) and Quad (4) team formats.',
+    fee: '₹100 Single • ₹150 Duo • ₹200 Quad',
+    feeTiers: [
+      { format: 'Single (Solo)', members: '1 Member', fee: '₹100', tag: 'Solo Builder' },
+      { format: 'Duo Team', members: '2 Members', fee: '₹150', tag: 'Popular' },
+      { format: 'Quad Team', members: '4 Members', fee: '₹200', tag: 'Best Value' },
+    ],
+    deadline: 'TO BE ANNOUNCED',
     instructions: [
-      'Appoint one team leader to submit the official Google Form on behalf of the entire team.',
-      'Ensure every member’s full name, institutional email, phone number, and college ID details are accurate.',
-      'Select your preferred problem statement track and prepare a concise proposal deck using the official PPT template.',
-      'Keep your confirmation email handy for screening updates and on-campus check-in.',
-      'Note: All registration buttons on this portal redirect to the single centralized GOOGLE_FORM_URL.',
+      'Choose your entry format: Single (1 member — ₹100), Duo (2 members — ₹150), or Quad (4 members — ₹200).',
+      'Eligibility: Only FY, SY, and TY students carrying a valid college ID card may participate.',
+      'Submit your entry through the official Google Form using accurate names, emails, phone numbers, and year of study.',
+      'For Duo and Quad teams, appoint one Team Leader to submit the form for the entire squad.',
+      'Problem statements will be revealed live at the venue (First Floor, Lab 2) — come prepared with laptops, chargers, and ready dev environments.',
     ],
   },
 
   // --------------------------------------------------------------------------
-  // 5. ABOUT & ANIMATED STATISTICS (Placeholders)
+  // 5. ABOUT & ANIMATED STATISTICS
   // --------------------------------------------------------------------------
   about: {
     overview: [
-      'EVENT_NAME 2027 is a flagship collegiate technology marathon built to challenge student engineers, designers, and problem-solvers to architect deployable prototypes under real-world constraints.',
-      'Hosted by [DEPARTMENT_NAME_PLACEHOLDER] at [COLLEGE_NAME_PLACEHOLDER] in association with [ORGANIZING_COMMITTEE_PLACEHOLDER], this edition brings together interdisciplinary teams for mentorship, rapid prototyping, technical rigor, and high-stakes live demos.',
+      'NEXUSHACK 2027 (Edition 1.0) is the inaugural flagship coding and innovation showdown organized by HEXZENTECH under the Department of CS & IT at MGM College of CS and IT, Kamothe.',
+      'Built to spark hands-on engineering, creative problem-solving, and healthy competition among FY, SY, and TY students, NEXUSHACK keeps the playing field completely level by unveiling official problem statements live on-campus at First Floor, Lab 2.',
     ],
     objectives: [
       {
-        title: 'Applied Engineering',
+        title: 'Fair On-Spot Challenges',
         description:
-          'Move beyond slide decks by building functional software or hardware prototypes addressing real industry and civic challenges.',
+          'Every participant and team receives the official problem statements simultaneously at the venue, rewarding real-time thinking and execution.',
       },
       {
-        title: 'Peer & Mentor Collaboration',
+        title: 'Hands-On Building',
         description:
-          'Connect student teams directly with faculty advisors, alumni engineers, and domain mentors across multiple checkpoint reviews.',
+          'Turn raw concepts into live, demo-ready prototypes with guidance from faculty mentors and HEXZENTECH student coordinators.',
       },
       {
-        title: 'Innovation & Launchpad',
+        title: 'Campus Tech Culture',
         description:
-          'Empower standout projects with prize grants, portfolio visibility, recognition certificates, and pathways to incubation.',
+          'Connect FY, SY, and TY innovators across CS & IT to collaborate, ship fast, sharpen pitching skills, and build standout portfolios.',
       },
     ],
     participationDetails: [
-      { label: 'Who Can Participate', value: 'UG / PG College Students (All Branches)' },
-      { label: 'Participation Format', value: 'Round 1: PPT Screening • Round 2: On-Campus Build' },
-      { label: 'Event Mode', value: 'Hybrid — Online Prelims + Offline Finale' },
-      { label: 'Organizing Body', value: '[DEPARTMENT & COMMITTEE_PLACEHOLDER]' },
+      { label: 'Who Can Participate', value: 'FY, SY & TY Students (Valid ID Required)' },
+      { label: 'Team Formats', value: 'Single (1) • Duo (2) • Quad (4)' },
+      { label: 'Registration Fees', value: '₹100 Single • ₹150 Duo • ₹200 Quad' },
+      { label: 'Venue & Mode', value: 'Offline — First Floor, Lab 2, MGM College' },
+      { label: 'Organizer', value: 'HEXZENTECH Club • Department of CS & IT' },
     ],
     stats: [
-      { id: 'participants', value: 400, suffix: '+', label: 'Total Participants', note: 'Placeholder' },
-      { id: 'teams', value: 100, suffix: '+', label: 'Number of Teams', note: 'Placeholder' },
-      { id: 'problems', value: 5, suffix: '', label: 'Problem Statements', note: 'Sample Count' },
-      { id: 'prizePool', value: 100, prefix: '₹', suffix: 'K+', label: 'Total Prize Pool', note: 'Placeholder' },
-      { id: 'duration', value: 30, suffix: ' Hrs', label: 'Event Duration', note: 'Placeholder' },
+      { id: 'participants', value: 150, suffix: '+', label: 'Expected Builders', note: 'Open Slots' },
+      { id: 'teams', textValue: '1 / 2 / 4', label: 'Squad Formats', note: 'Solo • Duo • Quad' },
+      { id: 'problems', textValue: 'ON-SPOT', label: 'Problem Statements', note: 'Revealed at Lab 2' },
+      { id: 'prizePool', textValue: 'SOON', label: 'Total Prize Pool', note: 'Coming Soon' },
+      { id: 'duration', textValue: '1.0', label: 'Inaugural Edition', note: 'NEXUSHACK 2027' },
     ],
   },
 
   // --------------------------------------------------------------------------
-  // 6. PROBLEM STATEMENTS (Sample Placeholder Content — Easily Extensible)
+  // 6. PROBLEM STATEMENTS — ON-SPOT VENUE REVEAL
   // --------------------------------------------------------------------------
-  // Add unlimited objects to this array to automatically render new cards & filters.
-  problemStatements: [
-    {
-      id: 'PS-01',
-      title: 'Adaptive Cyber Threat Triage & Correlation Engine',
-      category: 'Cybersecurity',
-      difficulty: 'Advanced',
-      isSample: true,
-      shortDescription:
-        'Design an automated dashboard that ingests noisy security logs, correlates multi-stage attack patterns, and prioritizes critical alerts for SOC teams.',
-      detailedDescription:
-        '[SAMPLE CONTENT] Modern campus and enterprise networks generate thousands of security alerts daily from firewalls, authentication gateways, and endpoint agents. Analysts face severe alert fatigue while real intrusion chains remain buried across fragmented logs. Build an intelligent triage platform that normalizes heterogeneous log events, links related indicators of compromise into clear incident timelines, and surfaces actionable remediation steps with explainable confidence scores.',
-      expectedSolution:
-        'A working prototype featuring log ingestion (CSV/JSON/stream simulation), automated correlation rules or ML-based anomaly clustering, an interactive attack-chain timeline dashboard, severity scoring, and exportable incident reports.',
-      technologies: ['Python', 'FastAPI', 'React', 'ElasticSearch / SQLite', 'Scikit-learn', 'MITRE ATT&CK'],
-    },
-    {
-      id: 'PS-02',
-      title: 'Predictive Rural Triage & Diagnostic Assistant',
-      category: 'Healthcare',
-      difficulty: 'Intermediate',
-      isSample: true,
-      shortDescription:
-        'Build an offline-friendly clinical decision support web app that helps primary health workers flag high-risk patient symptoms early.',
-      detailedDescription:
-        '[SAMPLE CONTENT] Primary healthcare centers in underserved areas often operate with limited specialist access and intermittent connectivity. Develop a lightweight, multilingual triage assistant that captures structured vitals and symptom inputs, highlights potential risk escalations for clinician review, and tracks follow-up priorities without storing exposed personal health records on unsecured clients.',
-      expectedSolution:
-        'A responsive PWA/web application with structured intake forms, transparent risk-scoring logic (with clear medical disclaimer), low-bandwidth/offline caching, patient queue prioritization, and anonymized analytics for health administrators.',
-      technologies: ['React / Vite', 'IndexedDB / PWA', 'Python', 'TensorFlow Lite', 'FHIR Concepts', 'Tailwind CSS'],
-    },
-    {
-      id: 'PS-03',
-      title: 'AI-Driven Urban Mobility & Emergency Corridor System',
-      category: 'Smart City',
-      difficulty: 'Advanced',
-      isSample: true,
-      shortDescription:
-        'Create a real-time traffic signal optimization simulation that dynamically clears priority corridors for emergency response vehicles.',
-      detailedDescription:
-        '[SAMPLE CONTENT] Emergency vehicles lose vital response minutes navigating congested intersections governed by static signal timers. Architect a predictive urban traffic engine that combines simulated intersection density, live GPS route projection, and adaptive signal phase scheduling to form green corridors while minimizing ripple-effect congestion across adjacent lanes.',
-      expectedSolution:
-        'An interactive map or grid simulation comparing baseline static signals against your adaptive algorithm, displaying live emergency ETA reductions, queue lengths, and manual override controls for dispatch operators.',
-      technologies: ['TypeScript', 'Node.js', 'Leaflet / Mapbox', 'Reinforcement Learning', 'WebSockets', 'OpenCV'],
-    },
-    {
-      id: 'PS-04',
-      title: 'Explainable Expense Anomaly & Micro-Fraud Guard',
-      category: 'FinTech',
-      difficulty: 'Intermediate',
-      isSample: true,
-      shortDescription:
-        'Develop a student- and SMB-friendly financial monitoring tool that detects duplicate charges, phishing invoices, and spending anomalies in real time.',
-      detailedDescription:
-        '[SAMPLE CONTENT] Small businesses and campus clubs frequently process hundreds of digital receipts, UPI transfers, and vendor invoices with minimal auditing tools. Design a smart verification engine that parses transaction histories or uploaded invoices, detects subtle inconsistencies or duplicate billing attempts, and presents human-readable risk explanations before payout approval.',
-      expectedSolution:
-        'A full-stack prototype supporting transaction batch upload or mock API feeds, OCR/text extraction for sample receipts, anomaly detection flags with plain-language reasoning, and a reviewer approval workflow.',
-      technologies: ['React', 'Python', 'OCR / Tesseract', 'PostgreSQL', 'Isolation Forest', 'Chart.js / Recharts'],
-    },
-    {
-      id: 'PS-05',
-      title: 'Multi-Agent Campus Knowledge & Study Copilot',
-      category: 'AI/ML',
-      difficulty: 'Open Track',
-      isSample: true,
-      shortDescription:
-        'Build a retrieval-augmented academic assistant that grounds every answer in uploaded syllabi, lecture notes, and institutional policy documents.',
-      detailedDescription:
-        '[SAMPLE CONTENT] Students routinely lose time searching across scattered PDFs, lab manuals, and department circulars for exact exam policies, prerequisites, and conceptual references. Create a source-grounded AI copilot that indexes multi-format study materials, answers queries strictly with inline page/document citations, and flags low-confidence responses instead of hallucinating.',
-      expectedSolution:
-        'A clean web interface allowing document upload, vector-based semantic retrieval, citation-linked answers, auto-generated revision quizzes/flashcards, and an evaluation view demonstrating retrieval accuracy.',
-      technologies: ['React', 'LangChain / LlamaIndex', 'Vector DB', 'FastAPI', 'Embeddings', 'Markdown Rendering'],
-    },
-  ],
+  // Set `onSpotReveal: false` once you are ready to publish live PS cards below.
+  problemReveal: {
+    onSpotReveal: true,
+    badge: 'CLASSIFIED // ON-SPOT REVEAL',
+    headline: 'Problem Statements Unlock at the Venue',
+    description:
+      'To ensure 100% fairness and spontaneous innovation, all official NEXUSHACK 2027 problem statements will be distributed live at First Floor, Lab 2, MGM College of CS and IT on event day.',
+    venueLine: 'First Floor, Lab 2 • MGM College of CS and IT, Kamothe, Sector 1, Maharashtra',
+    lockedSlots: [
+      { id: 'PS-01', domain: 'Encrypted Track 01', hint: 'Revealed Live at Kickoff' },
+      { id: 'PS-02', domain: 'Encrypted Track 02', hint: 'Revealed Live at Kickoff' },
+      { id: 'PS-03', domain: 'Encrypted Track 03', hint: 'Revealed Live at Kickoff' },
+    ],
+  },
+  // Ready-to-populate array when problem statements go live
+  problemStatements: [],
 
   // --------------------------------------------------------------------------
-  // 7. EVENT SCHEDULE / TIMELINE (Placeholders)
+  // 7. EVENT SCHEDULE / TIMELINE (Update exact dates/times later)
   // --------------------------------------------------------------------------
   schedule: [
     {
       id: 'M-01',
-      date: '[DAY 01 — MONTH DD, 2027]',
-      time: '09:00 AM IST',
+      date: '[DATE TBA]',
+      time: 'TBA',
       title: 'Registration Opens',
-      description: 'Official Google Form goes live for team registrations across eligible institutions.',
+      description: 'Official Google Form opens for Single, Duo, and Quad entries from FY, SY, and TY.',
       status: 'Upcoming',
       phase: 'Phase I',
     },
     {
       id: 'M-02',
-      date: '[DAY 05 — MONTH DD, 2027]',
-      time: '12:00 PM IST',
-      title: 'Problem Statements Released',
-      description: 'Official preliminary tracks, constraints, and submission guidelines become accessible.',
+      date: '[DATE TBA]',
+      time: 'TBA',
+      title: 'Registration Closes',
+      description: 'Final deadline to confirm entries and fee verification.',
       status: 'Upcoming',
       phase: 'Phase I',
     },
     {
       id: 'M-03',
-      date: '[DAY 14 — MONTH DD, 2027]',
-      time: '11:59 PM IST',
-      title: 'Registration Closes',
-      description: 'Final deadline to lock team rosters and submit team details via the registration form.',
+      date: '[EVENT DAY]',
+      time: 'Morning',
+      title: 'Check-In at First Floor, Lab 2',
+      description: 'ID verification (FY/SY/TY), seating allocation, and briefing by HEXZENTECH.',
       status: 'Upcoming',
-      phase: 'Phase I',
+      phase: 'Kickoff',
     },
     {
       id: 'M-04',
-      date: '[DAY 18 — MONTH DD, 2027]',
-      time: '11:59 PM IST',
-      title: 'PPT / Proposal Submission',
-      description: 'Teams submit their architecture deck using the official presentation template.',
+      date: '[EVENT DAY]',
+      time: 'Kickoff',
+      title: 'Problem Statements Unveiled Live',
+      description: 'Official challenge statements are disclosed simultaneously to all squads at the venue.',
       status: 'Upcoming',
-      phase: 'Screening',
+      phase: 'Reveal',
     },
     {
       id: 'M-05',
-      date: '[DAY 22 — MONTH DD, 2027]',
-      time: '06:00 PM IST',
-      title: 'Shortlisted Teams Announcement',
-      description: 'Top finalist teams advancing to the offline campus finale are notified via email.',
+      date: '[EVENT DAY]',
+      time: 'Build Sprint',
+      title: 'Active Hacking & Mentorship',
+      description: 'Design, build, test, and refine your prototype with faculty and club mentor check-ins.',
       status: 'Upcoming',
-      phase: 'Screening',
+      phase: 'Build',
     },
     {
       id: 'M-06',
-      date: '[FINALE DAY 1 — MONTH DD, 2027]',
-      time: '09:00 AM IST',
-      title: 'Hackathon Begins & Opening Ceremony',
-      description: 'Check-in, briefing, kickoff timer activation, and workspace allocation on campus.',
+      date: '[EVENT DAY]',
+      time: 'Submission',
+      title: 'Project Freeze & Final Demos',
+      description: 'Code freeze followed by live project demonstrations before the judging panel.',
       status: 'Upcoming',
       phase: 'Finale',
     },
     {
       id: 'M-07',
-      date: '[FINALE DAY 1 — MONTH DD, 2027]',
-      time: '04:00 PM & 10:30 PM',
-      title: 'Mentoring Sessions & Checkpoints',
-      description: 'Two structured mentor feedback rounds covering architecture, feasibility, and UX.',
-      status: 'Upcoming',
-      phase: 'Finale',
-    },
-    {
-      id: 'M-08',
-      date: '[FINALE DAY 2 — MONTH DD, 2027]',
-      time: '01:00 PM IST',
-      title: 'Project Submission Freeze',
-      description: 'Final code repository commits, live demo links, and documentation lock.',
-      status: 'Upcoming',
-      phase: 'Finale',
-    },
-    {
-      id: 'M-09',
-      date: '[FINALE DAY 2 — MONTH DD, 2027]',
-      time: '02:00 PM IST',
-      title: 'Final Presentations & Jury Q&A',
-      description: 'Live product demonstrations and technical defense before the judging panel.',
-      status: 'Upcoming',
-      phase: 'Finale',
-    },
-    {
-      id: 'M-10',
-      date: '[FINALE DAY 2 — MONTH DD, 2027]',
-      time: '05:30 PM IST',
-      title: 'Winners Announcement & Closing',
-      description: 'Prize distribution, special category honors, certificate ceremony, and photo session.',
+      date: '[EVENT DAY]',
+      time: 'Closing',
+      title: 'Winners Announcement & Certificates',
+      description: 'Results declaration, prize distribution, and official closing by MGM College of CS and IT.',
       status: 'Upcoming',
       phase: 'Finale',
     },
   ],
 
   // --------------------------------------------------------------------------
-  // 8. PRIZES & REWARDS (Placeholders)
+  // 8. PRIZES & REWARDS
   // --------------------------------------------------------------------------
   prizes: {
-    totalPool: '₹1,00,000+ [PLACEHOLDER]',
+    totalPool: 'COMING SOON',
+    isComingSoon: true,
     podium: [
       {
         rank: 2,
         label: '1st Runner-Up',
         title: 'Second Prize',
-        amount: '₹25,000',
-        perks: ['Cash Prize (Placeholder)', 'Winner Trophy & Medal', 'Merit Certificate', 'Sponsor Swag Kit'],
+        amount: 'COMING SOON',
+        perks: ['Prize Reveal Soon', 'Runner-Up Recognition', 'Merit Certificate', 'Event Goodies (TBA)'],
         accent: 'silver',
       },
       {
         rank: 1,
         label: 'Grand Champion',
         title: 'First Prize',
-        amount: '₹40,000',
-        perks: ['Cash Prize (Placeholder)', 'Championship Trophy', 'Merit Certificate', 'Premium Goodies & Credits'],
+        amount: 'COMING SOON',
+        perks: ['Grand Prize Reveal Soon', 'Champion Trophy', 'Merit Certificate', 'Exclusive Recognition'],
         accent: 'crimson',
       },
       {
         rank: 3,
         label: '2nd Runner-Up',
         title: 'Third Prize',
-        amount: '₹15,000',
-        perks: ['Cash Prize (Placeholder)', 'Finalist Trophy & Medal', 'Merit Certificate', 'Sponsor Swag Kit'],
+        amount: 'COMING SOON',
+        perks: ['Prize Reveal Soon', '2nd Runner-Up Recognition', 'Merit Certificate', 'Event Goodies (TBA)'],
         accent: 'bronze',
       },
     ],
     specialAwards: [
       {
-        title: 'Best Innovation & Technical Depth',
-        reward: '₹10,000 [PLACEHOLDER]',
-        description: 'Awarded to the team demonstrating exceptional engineering rigor and originality.',
+        title: 'Best Innovation & Concept',
+        reward: 'COMING SOON',
+        description: 'Recognizing standout originality and creative problem-solving.',
       },
       {
-        title: 'Best UI/UX & Product Craft',
-        reward: '₹5,000 [PLACEHOLDER]',
-        description: 'Recognizing intuitive user experience, polish, and accessibility in the prototype.',
+        title: 'Best Technical Execution',
+        reward: 'COMING SOON',
+        description: 'Awarded for clean architecture, working demo stability, and engineering depth.',
       },
       {
-        title: 'Best Rookie / All-Freshers Team',
-        reward: '₹5,000 [PLACEHOLDER]',
-        description: 'Encouraging standout first-year and second-year teams shipping high-impact builds.',
+        title: 'Rising FY/SY Builders Award',
+        reward: 'COMING SOON',
+        description: 'Celebrating impressive builds from emerging first- and second-year innovators.',
       },
     ],
     generalRewards: [
       {
-        title: 'Goodies & Swag Kits',
-        description: 'Official event stickers, badges, T-shirts, and partner merch for finalists (placeholder).',
-      },
-      {
         title: 'Official Certificates',
-        description: 'Verified participation and merit certificates for all eligible teams and winners.',
+        description: 'Verified participation and winner certificates from MGM College of CS and IT & HEXZENTECH.',
       },
       {
-        title: 'Sponsor Rewards & Credits',
-        description: 'Cloud credits, API tiers, software vouchers, and internship fast-track opportunities.',
+        title: 'Goodies & Recognition',
+        description: 'Exciting goodies and spotlight features for standout teams — details revealing soon.',
+      },
+      {
+        title: 'Sponsorship Perks',
+        description: 'Additional partner rewards and prizes will be announced alongside the prize pool reveal.',
       },
     ],
   },
 
   // --------------------------------------------------------------------------
-  // 9. RULES & GUIDELINES (Configurable)
+  // 9. RULES & GUIDELINES
   // --------------------------------------------------------------------------
   rules: [
     {
       number: '01',
       title: 'Eligibility',
-      summary: 'Active college students from recognized institutions.',
+      summary: 'FY, SY, and TY students with valid college ID.',
       points: [
-        'Participants must be enrolled in an undergraduate or postgraduate program with a valid college ID card.',
-        'Inter-college teams are permitted unless restricted in the final official rulebook [PLACEHOLDER].',
+        'Participation is open exclusively to FY, SY, and TY students.',
+        'Every participant must carry a valid college ID card for verification at First Floor, Lab 2.',
       ],
     },
     {
       number: '02',
-      title: 'Team Formation',
-      summary: 'Cross-disciplinary teams are strongly encouraged.',
+      title: 'Team Formation & Size',
+      summary: 'Single (1), Duo (2), or Quad (4) formats allowed.',
       points: [
-        'Each participant may register in only one team for the duration of the hackathon.',
-        'Team member swaps after registration closes require written approval from the organizing committee.',
+        'Participants may compete as Single (1 member), Duo (2 members), or Quad (4 members).',
+        'Each student may register in only one entry. Team changes require prior approval from HEXZENTECH organizers.',
       ],
     },
     {
       number: '03',
-      title: 'Team Size',
-      summary: '2 to 4 members per team (Sample configuration).',
+      title: 'Registration Fee Structure',
+      summary: '₹100 Single • ₹150 Duo • ₹200 Quad.',
       points: [
-        'Solo entries are not accepted for the main competition track.',
-        'Teams must designate a single Team Leader for all official correspondence and submissions.',
+        'Single (Solo): ₹100 • Duo (2 Members): ₹150 • Quad (4 Members): ₹200.',
+        'Registration is confirmed only after submitting the official Google Form and completing fee verification.',
       ],
     },
     {
       number: '04',
-      title: 'Registration Requirements',
-      summary: 'Mandatory completion via the centralized Google Form.',
+      title: 'On-Spot Problem Statement Reveal',
+      summary: 'All challenges are unveiled live at the venue.',
       points: [
-        'Incomplete, duplicate, or inaccurate registration entries may be disqualified during screening.',
-        'All shortlisted finalists must present physical or verified digital student ID at venue check-in.',
+        'Problem statements will be provided directly at First Floor, Lab 2, MGM College of CS and IT on event day.',
+        'Teams must build their solution strictly around the assigned/chosen challenge disclosed at kickoff.',
       ],
     },
     {
       number: '05',
       title: 'Project Development Guidelines',
-      summary: 'Build fresh, working prototypes during the event window.',
+      summary: 'Original work built live during the event window.',
       points: [
-        'Core implementation code must be written during the official hackathon timeline.',
-        'Publicly available open-source libraries, frameworks, and standard APIs are permitted with proper attribution.',
+        'Core code and implementation must be developed during the official hackathon hours.',
+        'Standard open-source libraries, frameworks, and public APIs are permitted with proper attribution.',
       ],
     },
     {
       number: '06',
-      title: 'Technology Usage Policy',
-      summary: 'Freedom of stack with transparent AI & API disclosure.',
+      title: 'Technology & AI Policy',
+      summary: 'Any stack permitted with transparent disclosure.',
       points: [
-        'Teams may choose any programming language, cloud platform, database, or hardware kit.',
-        'Use of AI coding assistants or pre-trained models must be disclosed clearly during jury evaluation.',
+        'Teams may use any programming language, framework, or tech stack suited to the challenge.',
+        'If AI tools or pre-trained APIs are used, teams must disclose them clearly during evaluation.',
       ],
     },
     {
       number: '07',
       title: 'Submission Guidelines',
-      summary: 'Strict adherence to repository and demo freeze deadlines.',
+      summary: 'Present a working demo before the freeze deadline.',
       points: [
-        'Submit a public/accessible Git repository URL, clear README setup notes, and demo presentation.',
-        'Late commits made after the official freeze timestamp will not be considered for scoring.',
+        'All entries must submit their project source/link and demo materials before the announced time freeze.',
+        'Late submissions after the official buzzer will not be evaluated.',
       ],
     },
     {
       number: '08',
       title: 'Plagiarism Policy',
-      summary: 'Zero tolerance for copied repositories or recycled projects.',
+      summary: 'Zero tolerance for copied or pre-built projects.',
       points: [
-        'Previously submitted hackathon builds or plagiarized codebases result in immediate disqualification.',
-        'Automated and manual code similarity checks may be performed before final rankings are locked.',
+        'Submitting pre-built projects or plagiarized repositories leads to immediate disqualification.',
+        'Judges and HEXZENTECH reviewers may inspect code history and ask implementation questions.',
       ],
     },
     {
       number: '09',
       title: 'Judging Criteria',
-      summary: 'Balanced evaluation across engineering and impact.',
+      summary: 'Evaluated on innovation, execution, and impact.',
       points: [
-        'Innovation & Problem Relevance (25%), Technical Architecture & Execution (30%), Usability & Design (20%), Feasibility & Impact (15%), Pitch & Q&A (10%).',
-        'Decisions made by the official jury panel are final and binding.',
+        'Innovation & Relevance, Technical Implementation, Working Prototype, UI/UX Clarity, and Live Presentation.',
+        'Final scores and decisions of the judging panel are binding.',
       ],
     },
     {
       number: '10',
-      title: 'Code of Conduct',
-      summary: 'Respectful, inclusive, and safe campus environment.',
+      title: 'Code of Conduct & Venue Etiquette',
+      summary: 'Respect lab equipment and fellow participants.',
       points: [
-        'Harassment, discrimination, disruptive behavior, or violation of campus safety rules leads to removal.',
-        'Teams are responsible for the security of their own laptops, chargers, and personal belongings.',
+        'Maintain respectful, collaborative behavior throughout the event inside First Floor, Lab 2 and campus premises.',
+        'Participants are responsible for their own laptops, chargers, and personal belongings.',
       ],
     },
   ],
 
   // --------------------------------------------------------------------------
-  // 10. DOWNLOADS (Brochure & PPT Template Placeholders)
+  // 10. DOWNLOADS (Add links later when ready)
   // --------------------------------------------------------------------------
   downloads: {
     brochure: {
       title: 'Official Event Brochure',
-      format: 'PDF • Placeholder File',
-      size: '~2.4 MB (Sample)',
+      format: 'PDF • Coming Soon',
+      size: 'TBA',
       description:
-        'Complete overview of tracks, rules, schedule, venue logistics, sponsorship benefits, and event contacts.',
+        'Official NEXUSHACK 2027 rulebook, schedule, venue directions for Lab 2, and event overview.',
       url: 'ADD_BROCHURE_PDF_URL_HERE',
     },
     pptTemplate: {
-      title: 'Official PPT Submission Template',
-      format: 'PPTX • Placeholder File',
-      size: '~1.1 MB (Sample)',
+      title: 'Presentation Deck Template',
+      format: 'PPTX • Coming Soon',
+      size: 'TBA',
       description:
-        'Standardized slide deck format required for Round 1 preliminary screening and architecture proposals.',
+        'Optional standardized pitch deck format for final judging presentations at the venue.',
       url: 'ADD_PPT_TEMPLATE_URL_HERE',
     },
   },
 
   // --------------------------------------------------------------------------
-  // 11. SPONSORS (Placeholder Tiers)
+  // 11. SPONSORS (Slots ready for future partners)
   // --------------------------------------------------------------------------
   sponsors: [
     {
-      tier: 'Title Sponsor',
-      items: [{ name: 'TITLE SPONSOR PLACEHOLDER', tag: 'Partner Slot Open', logoUrl: '' }],
-    },
-    {
-      tier: 'Gold & Platform Partners',
+      tier: 'Organized By',
       items: [
-        { name: 'GOLD PARTNER 01', tag: 'Cloud & Infra Slot', logoUrl: '' },
-        { name: 'GOLD PARTNER 02', tag: 'Developer Tools Slot', logoUrl: '' },
-        { name: 'GOLD PARTNER 03', tag: 'AI Platform Slot', logoUrl: '' },
+        {
+          name: 'HEXZENTECH',
+          tag: 'MGM College of CS & IT • Dept. of CS & IT',
+          logoUrl: '/nexushack-logo.svg',
+        },
       ],
     },
     {
-      tier: 'Community & Media Partners',
+      tier: 'Title & Gold Sponsors',
       items: [
-        { name: 'COMMUNITY 01', tag: 'Tech Club', logoUrl: '' },
-        { name: 'COMMUNITY 02', tag: 'Student Chapter', logoUrl: '' },
-        { name: 'MEDIA PARTNER', tag: 'Campus Press', logoUrl: '' },
-        { name: 'ECOSYSTEM PARTNER', tag: 'Incubation Cell', logoUrl: '' },
+        { name: 'PARTNER SLOT 01', tag: 'Sponsorship Open', logoUrl: '' },
+        { name: 'PARTNER SLOT 02', tag: 'Sponsorship Open', logoUrl: '' },
+        { name: 'PARTNER SLOT 03', tag: 'Sponsorship Open', logoUrl: '' },
       ],
     },
   ],
 
   // --------------------------------------------------------------------------
-  // 12. EVENT GALLERY (Placeholder Visual Cards)
+  // 12. EVENT GALLERY (Placeholder archive for Edition 1.0 & club events)
   // --------------------------------------------------------------------------
   gallery: [
     {
       id: 'G-01',
-      title: 'Opening Keynote & Track Briefing',
-      caption: '[PHOTO PLACEHOLDER] Main auditorium packed with student builders during kickoff.',
-      tag: 'Ceremony',
-      imageUrl: '', // Paste real image URL or /images/... path later
+      title: 'Opening Briefing at Lab 2',
+      caption: 'Moments from NEXUSHACK 2027 Edition 1.0 will be archived here after event day.',
+      tag: 'Kickoff',
+      imageUrl: '',
     },
     {
       id: 'G-02',
-      title: 'Midnight Sprint Floor',
-      caption: '[PHOTO PLACEHOLDER] Teams debugging APIs, neural pipelines, and frontend builds overnight.',
-      tag: 'Build Phase',
+      title: 'Live Problem Statement Reveal',
+      caption: 'The moment the encrypted challenge tracks unlock on-campus at MGM College of CS and IT.',
+      tag: 'Reveal',
       imageUrl: '',
     },
     {
       id: 'G-03',
-      title: 'Mentor Architecture Reviews',
-      caption: '[PHOTO PLACEHOLDER] Industry mentors providing hands-on technical guidance to finalists.',
-      tag: 'Mentorship',
+      title: 'Coding Sprint Floor',
+      caption: 'Single, Duo, and Quad squads building prototypes side-by-side inside First Floor, Lab 2.',
+      tag: 'Build Phase',
       imageUrl: '',
     },
     {
       id: 'G-04',
-      title: 'Live Prototype Demos',
-      caption: '[PHOTO PLACEHOLDER] Finalist teams presenting functional solutions before the jury.',
-      tag: 'Pitching',
+      title: 'Mentor Reviews & Debugging',
+      caption: 'Faculty and HEXZENTECH coordinators guiding builders through architecture challenges.',
+      tag: 'Mentorship',
       imageUrl: '',
     },
     {
       id: 'G-05',
-      title: 'Hardware & IoT Workbench',
-      caption: '[PHOTO PLACEHOLDER] Edge sensors, microcontrollers, and live telemetry testbeds.',
-      tag: 'Hardware',
+      title: 'Live Prototype Demos',
+      caption: 'Finalist demonstrations and technical Q&A before the jury panel.',
+      tag: 'Pitching',
       imageUrl: '',
     },
     {
       id: 'G-06',
-      title: 'Championship Award Ceremony',
-      caption: '[PHOTO PLACEHOLDER] Winning teams celebrating on stage with trophies and prizes.',
+      title: 'NEXUSHACK 1.0 Champions',
+      caption: 'Prize distribution, certificates, and group celebration photos coming soon.',
       tag: 'Finale',
       imageUrl: '',
     },
   ],
 
   // --------------------------------------------------------------------------
-  // 13. FAQ (Configurable Accordion)
+  // 13. FAQ
   // --------------------------------------------------------------------------
   faq: [
     {
-      question: 'Who can participate?',
+      question: 'Who can participate in NEXUSHACK 2027?',
       answer:
-        'Any currently enrolled undergraduate or postgraduate student from a recognized college or university can participate with a valid student ID card. Exact eligibility rules will be finalized in the official rulebook.',
+        'FY, SY, and TY students with a valid college ID card are eligible to participate in NEXUSHACK 2027 (Edition 1.0).',
     },
     {
-      question: 'Can students from different colleges participate?',
+      question: 'What are the allowed team sizes?',
       answer:
-        'Yes, inter-college teams are generally welcome in our sample format so students can collaborate across campuses and disciplines. Please verify the final official rulebook once released.',
+        'You can participate as Single (1 member), Duo (2 members), or Quad (4 members). Choose the format that best matches your squad!',
     },
     {
-      question: 'What is the maximum team size?',
-      answer:
-        'In the placeholder configuration, each team can have between 2 and 4 members. The finalized team size limit will be updated here and in the registration form.',
+      question: 'Is individual (solo) participation allowed?',
+      answer: 'Yes! Solo participation is allowed under the Single entry tier at ₹100.',
     },
     {
-      question: 'Is individual participation allowed?',
+      question: 'What is the registration fee?',
       answer:
-        'No — solo participation is not permitted under the current configuration. Every team must consist of at least 2 registered members.',
+        'Registration fees are: ₹100 for Single (1 member), ₹150 for Duo (2 members), and ₹200 for Quad (4 members).',
+    },
+    {
+      question: 'When and where will problem statements be released?',
+      answer:
+        'All official problem statements will be provided live at the event venue — First Floor, Lab 2, MGM College of CS and IT, Kamothe, Sector 1, Maharashtra — during kickoff.',
+    },
+    {
+      question: 'What is the prize pool?',
+      answer:
+        'The official total prize pool and category breakdown are marked as COMING SOON and will be announced shortly by HEXZENTECH.',
     },
     {
       question: 'How do I register?',
       answer:
-        'Click any "Register Your Team" button on this website to open the official Google Form. Only the team leader needs to submit the form with accurate details for all team members.',
+        'Click any "Register Your Team" button on this portal to open the official Google Form once live. For Duo or Quad entries, the Team Leader submits the form for the group.',
     },
     {
-      question: 'Is there a registration fee?',
+      question: 'Where is the event venue?',
       answer:
-        'The registration fee is currently a placeholder ([₹0 / ₹XXX PER TEAM]). Official fee details and payment instructions (if applicable) will be updated directly in this portal and the Google Form.',
+        'First Floor, Lab 2, MGM College of CS and IT, Kamothe, Sector 1, Maharashtra.',
     },
     {
       question: 'Do participants need to bring laptops?',
       answer:
-        'Yes, every participant should bring their own laptop, chargers, valid student ID card, extension cords (recommended), and any specialized hardware kits needed for their build.',
-    },
-    {
-      question: 'Will accommodation be provided?',
-      answer:
-        'On-campus rest zones, Wi-Fi, power backup, and refreshment arrangements for the offline finale will be confirmed in the final event brochure [PLACEHOLDER].',
-    },
-    {
-      question: 'How will projects be evaluated?',
-      answer:
-        'Projects are evaluated on innovation, technical architecture, working prototype quality, UI/UX polish, real-world feasibility, and live jury presentation & Q&A.',
+        'Yes, participants are encouraged to bring their own laptops, chargers, valid student ID cards, and any pre-installed development tools they prefer.',
     },
     {
       question: 'Whom should I contact for assistance?',
       answer:
-        'You can reach out to the faculty or student coordinators listed in the Contact section via email or phone for queries related to registration, problem statements, or venue logistics.',
+        'Reach out to the HEXZENTECH organizing team and Department of CS & IT faculty/student coordinators listed in the Contact section below.',
     },
   ],
 
   // --------------------------------------------------------------------------
-  // 14. ORGANIZERS & CONTACT (Placeholders)
+  // 14. ORGANIZERS & CONTACT (Replace phone/email/socials when ready)
   // --------------------------------------------------------------------------
   contact: {
-    collegeName: '[COLLEGE_NAME_PLACEHOLDER]',
-    departmentName: '[DEPARTMENT_NAME_PLACEHOLDER]',
-    committeeName: '[ORGANIZING_COMMITTEE_PLACEHOLDER]',
-    address: '[STREET ADDRESS, CAMPUS BUILDING, CITY, STATE — PINCODE]',
-    email: 'hackathon@college-placeholder.edu',
+    collegeName: 'MGM College of CS and IT',
+    departmentName: 'Department of CS & IT',
+    committeeName: 'HEXZENTECH Club',
+    address: 'First Floor, Lab 2, MGM College of CS and IT, Kamothe, Sector 1, Maharashtra',
+    email: 'hexzentech@college-placeholder.edu',
     phonePrimary: '+91 90000 00001',
     phoneSecondary: '+91 90000 00002',
-    officeHours: 'Mon – Sat • 09:30 AM to 05:30 PM IST (Placeholder)',
+    officeHours: 'Updates Coming Soon',
     facultyCoordinators: [
       {
         name: '[Faculty Coordinator Name 1]',
-        role: 'Convener / Associate Professor',
-        department: '[Department Placeholder]',
+        role: 'Convener • Department of CS & IT',
+        department: 'MGM College of CS and IT',
         email: 'faculty1@college-placeholder.edu',
         phone: '+91 90000 00001',
       },
       {
         name: '[Faculty Coordinator Name 2]',
-        role: 'Co-Convener / Assistant Professor',
-        department: '[Department Placeholder]',
+        role: 'Co-Convener • Department of CS & IT',
+        department: 'MGM College of CS and IT',
         email: 'faculty2@college-placeholder.edu',
         phone: '+91 90000 00002',
       },
@@ -639,29 +554,28 @@ export const eventConfig = {
     studentCoordinators: [
       {
         name: '[Student Lead Name 1]',
-        role: 'Overall Student Lead',
+        role: 'HEXZENTECH Lead',
         email: 'lead1@college-placeholder.edu',
         phone: '+91 90000 00003',
       },
       {
         name: '[Student Lead Name 2]',
-        role: 'Technical & Operations Lead',
+        role: 'Technical Lead',
         email: 'lead2@college-placeholder.edu',
         phone: '+91 90000 00004',
       },
       {
         name: '[Student Lead Name 3]',
-        role: 'PR & Registrations Lead',
+        role: 'Registrations & PR',
         email: 'lead3@college-placeholder.edu',
         phone: '+91 90000 00005',
       },
     ],
     socials: [
-      { name: 'Instagram', handle: '@event_placeholder', url: 'https://instagram.com' },
-      { name: 'LinkedIn', handle: 'EVENT_NAME Official', url: 'https://linkedin.com' },
-      { name: 'GitHub', handle: 'org-placeholder', url: 'https://github.com' },
-      { name: 'X / Twitter', handle: '@event_placeholder', url: 'https://x.com' },
-      { name: 'Discord', handle: 'Join Server (Soon)', url: 'ADD_DISCORD_URL_HERE' },
+      { name: 'Instagram', handle: '@hexzentech', url: 'ADD_INSTAGRAM_URL_HERE' },
+      { name: 'LinkedIn', handle: 'HEXZENTECH', url: 'ADD_LINKEDIN_URL_HERE' },
+      { name: 'GitHub', handle: 'HEXZENTECH', url: 'ADD_GITHUB_URL_HERE' },
+      { name: 'WhatsApp Community', handle: 'Coming Soon', url: 'ADD_WHATSAPP_URL_HERE' },
     ],
   },
 
@@ -670,8 +584,8 @@ export const eventConfig = {
   // --------------------------------------------------------------------------
   footer: {
     blurb:
-      'Official student-led hackathon portal. All event data, problem statements, dates, and rewards are currently placeholder entries managed via src/config/eventConfig.js.',
-    copyright: '© 2027 [COLLEGE_NAME_PLACEHOLDER] — [ORGANIZING_COMMITTEE_PLACEHOLDER]. All rights reserved.',
+      'NEXUSHACK 2027 (Edition 1.0) — organized by HEXZENTECH, Department of CS & IT, MGM College of CS and IT, Kamothe, Sector 1, Maharashtra.',
+    copyright: '© 2027 MGM College of CS and IT • HEXZENTECH Club. All rights reserved.',
   },
 };
 

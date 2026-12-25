@@ -88,11 +88,15 @@ export default function Prizes() {
                     {tier.title}
                   </h3>
 
-                  <div className="mt-3 font-display text-3xl font-black text-white sm:text-4xl">
+                  <div
+                    className={`mt-3 font-display font-black text-white ${
+                      prizes.isComingSoon ? 'text-2xl sm:text-3xl text-crimson-glow' : 'text-3xl sm:text-4xl'
+                    }`}
+                  >
                     {tier.amount}
                   </div>
                   <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-                    [Placeholder Amount]
+                    {prizes.isComingSoon ? '[To Be Announced Soon]' : '[Official Bounty]'}
                   </div>
 
                   <ul className="mt-6 space-y-2.5 border-t border-white/10 pt-5 text-left">

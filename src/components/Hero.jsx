@@ -66,8 +66,8 @@ export default function Hero({ onRegisterClick }) {
           {identity.collegeLogoUrl ? (
             <img
               src={identity.collegeLogoUrl}
-              alt={`${identity.collegeName} Logo`}
-              className="h-12 w-12 rounded-md border border-white/10 bg-charcoal/80 object-contain p-1.5"
+              alt={`${identity.eventName} by ${identity.organizingCommittee} Logo`}
+              className="h-14 w-14 object-contain drop-shadow-[0_0_16px_rgba(255,31,61,0.55)]"
             />
           ) : (
             <div className="clip-corner-sm flex h-12 w-12 items-center justify-center border border-crimson-neon/50 bg-charcoal/90 font-display text-xs font-bold text-crimson-glow shadow-neon-sm">

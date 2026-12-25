@@ -1,12 +1,15 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Layers, Search, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Layers, Lock, MapPin, Search, ShieldAlert, Sparkles } from 'lucide-react';
 import { eventConfig } from '../config/eventConfig';
 import SectionHeader from './SectionHeader';
 import ProblemModal from './ProblemModal';
 
 export default function ProblemStatements({ onRegisterClick }) {
   const problems = eventConfig.problemStatements;
+  const reveal = eventConfig.problemReveal;
+  const showClassified = reveal?.onSpotReveal || problems.length === 0;
+
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProblem, setSelectedProblem] = useState(null);
@@ -30,6 +33,95 @@ export default function ProblemStatements({ onRegisterClick }) {
       return matchesCategory && matchesSearch;
     });
   }, [problems, activeCategory, searchQuery]);
+
+  if (showClassified) {
+    return (
+      <section id="problems" className="relative z-10 py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeader
+            number="02"
+            eyebrow="Encrypted Challenge Vault"
+            title="Problem"
+            highlight="Statements"
+            description="Official challenge statements are kept strictly classified until kickoff — guaranteeing a fair, high-intensity on-campus build sprint."
+          />
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5 }}
+            className="glass-panel-red clip-corner relative overflow-hidden p-7 text-center sm:p-12"
+          >
+            <div
+              className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-crimson-neon to-transparent"
+              aria-hidden="true"
+            />
+
+            <div className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-crimson-neon/50 bg-crimson-neon/15 px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-crimson-glow">
+              <Lock className="h-3.5 w-3.5" />
+              <span>{reveal?.badge || 'CLASSIFIED // ON-SPOT REVEAL'}</span>
+            </div>
+
+            <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full border border-crimson-neon/40 bg-void/90 text-crimson-neon shadow-neon-md">
+              <ShieldAlert className="h-10 w-10" />
+            </div>
+
+            <h3 className="font-display text-2xl font-bold uppercase text-white sm:text-3xl md:text-4xl">
+              {reveal?.headline || 'Problem Statements Unlock at the Venue'}
+            </h3>
+
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
+              {reveal?.description}
+            </p>
+
+            {reveal?.venueLine && (
+              <div className="mx-auto mt-6 inline-flex items-center gap-2 rounded border border-white/15 bg-void/80 px-4 py-2.5 font-mono text-xs text-white/90">
+                <MapPin className="h-4 w-4 shrink-0 text-crimson-neon" />
+                <span>{reveal.venueLine}</span>
+              </div>
+            )}
+
+            {/* Locked preview slots */}
+            <div className="mt-10 grid gap-4 text-left md:grid-cols-3">
+              {(reveal?.lockedSlots || []).map((slot) => (
+                <div
+                  key={slot.id}
+                  className="clip-corner-sm relative overflow-hidden border border-white/10 bg-obsidian/90 p-5"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="rounded border border-crimson-neon/40 bg-crimson-neon/10 px-2.5 py-0.5 font-mono text-xs font-bold text-crimson-glow">
+                      {slot.id}
+                    </span>
+                    <Lock className="h-4 w-4 text-crimson-neon/60" />
+                  </div>
+                  <div className="mt-4 font-heading text-base font-bold uppercase tracking-wide text-white/90">
+                    {slot.domain}
+                  </div>
+                  <div className="mt-2 h-2 w-4/5 rounded bg-white/10" aria-hidden="true" />
+                  <div className="mt-1.5 h-2 w-3/5 rounded bg-white/5" aria-hidden="true" />
+                  <div className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+                    [{slot.hint}]
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-8 flex justify-center">
+              <button
+                type="button"
+                onClick={onRegisterClick}
+                className="btn-cyber-primary px-8 py-3.5 text-sm"
+              >
+                Register Now to Unlock at Event
+                <ArrowUpRight className="h-4 w-4" />
+              </button>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id="problems" className="relative z-10 py-20 sm:py-28">
