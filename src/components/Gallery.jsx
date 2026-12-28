@@ -141,7 +141,7 @@ export default function Gallery() {
                   >
                     <Camera className="h-14 w-14" />
                     <span className="mt-3 font-mono text-xs uppercase tracking-[0.25em]">
-                      Placeholder Media — {selectedItem.id}
+                      Placeholder Media: {selectedItem.id}
                     </span>
                   </div>
                 )}

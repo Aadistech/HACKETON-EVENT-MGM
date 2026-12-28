@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import {
-  ArrowUpRight,
   Building2,
   Clock,
   Mail,
@@ -12,6 +11,7 @@ import {
 } from 'lucide-react';
 import { eventConfig } from '../config/eventConfig';
 import SectionHeader from './SectionHeader';
+import SocialIcon from './SocialIcon';
 
 function formatTelHref(phone) {
   return `tel:${phone.replace(/[^\d+]/g, '')}`;
@@ -102,11 +102,13 @@ export default function Contact({ onExternalLinkClick }) {
                 <Share2 className="h-3.5 w-3.5 text-crimson-neon" />
                 <span>Social Channels</span>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2.5">
                 {contact.socials.map((social) => (
                   <button
                     key={social.name}
                     type="button"
+                    title={social.name}
+                    aria-label={social.name}
                     onClick={() =>
                       onExternalLinkClick({
                         title: social.name,
@@ -114,10 +116,9 @@ export default function Contact({ onExternalLinkClick }) {
                         configKey: `eventConfig.contact.socials (${social.name})`,
                       })
                     }
-                    className="inline-flex items-center gap-1.5 rounded border border-white/15 bg-void/75 px-3 py-1.5 font-mono text-xs text-white/90 transition-all hover:border-crimson-neon/60 hover:text-crimson-glow"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded border border-white/15 bg-void/75 text-white/85 transition-all hover:border-crimson-neon/60 hover:bg-crimson-neon/10 hover:text-crimson-glow"
                   >
-                    {social.name}
-                    <ArrowUpRight className="h-3 w-3" />
+                    <SocialIcon name={social.name} className="h-[18px] w-[18px]" />
                   </button>
                 ))}
               </div>
@@ -148,20 +149,24 @@ export default function Contact({ onExternalLinkClick }) {
                     <p className="mt-0.5 text-xs text-crimson-glow/90">{person.role}</p>
                     <p className="text-[11px] text-muted">{person.department}</p>
                     <div className="mt-3 space-y-1 border-t border-white/10 pt-2.5 font-mono text-[11px]">
-                      <a
-                        href={`mailto:${person.email}`}
-                        className="flex items-center gap-1.5 text-white/80 hover:text-crimson-glow"
-                      >
-                        <Mail className="h-3 w-3 shrink-0 text-crimson-neon" />
-                        <span className="truncate">{person.email}</span>
-                      </a>
-                      <a
-                        href={formatTelHref(person.phone)}
-                        className="flex items-center gap-1.5 text-white/80 hover:text-crimson-glow"
-                      >
-                        <Phone className="h-3 w-3 shrink-0 text-crimson-neon" />
-                        <span>{person.phone}</span>
-                      </a>
+                      {person.email && (
+                        <a
+                          href={`mailto:${person.email}`}
+                          className="flex items-center gap-1.5 text-white/80 hover:text-crimson-glow"
+                        >
+                          <Mail className="h-3 w-3 shrink-0 text-crimson-neon" />
+                          <span className="truncate">{person.email}</span>
+                        </a>
+                      )}
+                      {person.phone && (
+                        <a
+                          href={formatTelHref(person.phone)}
+                          className="flex items-center gap-1.5 text-white/80 hover:text-crimson-glow"
+                        >
+                          <Phone className="h-3 w-3 shrink-0 text-crimson-neon" />
+                          <span>{person.phone}</span>
+                        </a>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -190,20 +195,24 @@ export default function Contact({ onExternalLinkClick }) {
                     <h4 className="font-heading text-sm font-bold text-white">{person.name}</h4>
                     <p className="mt-0.5 text-xs text-crimson-glow/90">{person.role}</p>
                     <div className="mt-3 space-y-1 border-t border-white/10 pt-2.5 font-mono text-[11px]">
-                      <a
-                        href={`mailto:${person.email}`}
-                        className="flex items-center gap-1.5 text-white/80 hover:text-crimson-glow"
-                      >
-                        <Mail className="h-3 w-3 shrink-0 text-crimson-neon" />
-                        <span className="truncate">{person.email}</span>
-                      </a>
-                      <a
-                        href={formatTelHref(person.phone)}
-                        className="flex items-center gap-1.5 text-white/80 hover:text-crimson-glow"
-                      >
-                        <Phone className="h-3 w-3 shrink-0 text-crimson-neon" />
-                        <span>{person.phone}</span>
-                      </a>
+                      {person.email && (
+                        <a
+                          href={`mailto:${person.email}`}
+                          className="flex items-center gap-1.5 text-white/80 hover:text-crimson-glow"
+                        >
+                          <Mail className="h-3 w-3 shrink-0 text-crimson-neon" />
+                          <span className="truncate">{person.email}</span>
+                        </a>
+                      )}
+                      {person.phone && (
+                        <a
+                          href={formatTelHref(person.phone)}
+                          className="flex items-center gap-1.5 text-white/80 hover:text-crimson-glow"
+                        >
+                          <Phone className="h-3 w-3 shrink-0 text-crimson-neon" />
+                          <span>{person.phone}</span>
+                        </a>
+                      )}
                     </div>
                   </div>
                 ))}

@@ -4,7 +4,6 @@ import {
   CalendarClock,
   CheckCircle2,
   CreditCard,
-  ExternalLink,
   FileText,
   Users,
 } from 'lucide-react';
@@ -127,17 +126,6 @@ export default function Registration({ onRegisterClick }) {
                   <FileText className="h-4 w-4 text-crimson-glow" />
                   Registration Guidelines
                 </a>
-              </div>
-
-              {/* Explicit URL transparency line */}
-              <div className="mt-4 flex items-center gap-2 font-mono text-[11px] text-muted">
-                <ExternalLink className="h-3.5 w-3.5 shrink-0 text-crimson-neon/80" />
-                <span className="break-all">
-                  Target URL:{' '}
-                  <code className="text-crimson-glow">
-                    {isLive ? GOOGLE_FORM_URL : 'GOOGLE_FORM_URL = "ADD_GOOGLE_FORM_LINK_HERE"'}
-                  </code>
-                </span>
               </div>
             </div>
 

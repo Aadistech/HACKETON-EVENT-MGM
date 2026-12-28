@@ -1,14 +1,20 @@
-import { motion } from 'framer-motion';
-import { ArrowUpRight, Calendar, ChevronDown, MapPin, ShieldAlert, Terminal } from 'lucide-react';
-import { eventConfig } from '../config/eventConfig';
-import CountdownTimer from './CountdownTimer';
+import { motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  Calendar,
+  ChevronDown,
+  MapPin,
+  ShieldAlert,
+} from "lucide-react";
+import { eventConfig } from "../config/eventConfig";
+import CountdownTimer from "./CountdownTimer";
 
 export default function Hero({ onRegisterClick }) {
   const { identity, dates } = eventConfig;
 
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -34,7 +40,7 @@ export default function Hero({ onRegisterClick }) {
         aria-hidden="true"
       />
 
-      {/* Ambient radial energy ring */}
+      {/* Ambient radial energy rings */}
       <div
         className="pointer-events-none absolute left-1/2 top-1/2 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-crimson-neon/10 sm:h-[700px] sm:w-[700px]"
         aria-hidden="true"
@@ -45,18 +51,7 @@ export default function Hero({ onRegisterClick }) {
       />
 
       <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center text-center">
-        {/* Status badge */}
-        <motion.div
-          initial={{ opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
-          className="mb-6 inline-flex items-center gap-2 rounded-full border border-crimson-neon/35 bg-crimson-neon/10 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-crimson-glow backdrop-blur-md"
-        >
-          <span className="h-2 w-2 rounded-full bg-crimson-neon animate-pulse" />
-          <span>{identity.statusBadge}</span>
-        </motion.div>
-
-        {/* College / Committee Logo Placeholder */}
+        {/* College / Committee Logo */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -71,7 +66,7 @@ export default function Hero({ onRegisterClick }) {
             />
           ) : (
             <div className="clip-corner-sm flex h-12 w-12 items-center justify-center border border-crimson-neon/50 bg-charcoal/90 font-display text-xs font-bold text-crimson-glow shadow-neon-sm">
-              LOGO
+              {identity.eventLogoText || "NX"}
             </div>
           )}
           <div className="text-center sm:text-left">
@@ -84,19 +79,6 @@ export default function Hero({ onRegisterClick }) {
           </div>
         </motion.div>
 
-        {/* Edition Pill */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.45, delay: 0.1 }}
-          className="mb-3 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.3em] text-crimson-glow"
-        >
-          <Terminal className="h-3.5 w-3.5" />
-          <span>
-            {identity.edition} // {dates.durationLabel}
-          </span>
-        </motion.div>
-
         {/* Main Hero Title */}
         <motion.h1
           initial={{ opacity: 0, y: 18 }}
@@ -105,7 +87,9 @@ export default function Hero({ onRegisterClick }) {
           className="font-display text-4xl font-black uppercase leading-[1.06] tracking-tight text-white sm:text-6xl md:text-7xl lg:text-[5.25rem]"
         >
           <span className="block">{identity.eventName}</span>
-          <span className="mt-1 block text-crimson-neon neon-text">{identity.year}</span>
+          <span className="mt-1 block text-crimson-neon neon-text">
+            {identity.year}
+          </span>
         </motion.h1>
 
         {/* Tagline */}
@@ -163,7 +147,7 @@ export default function Hero({ onRegisterClick }) {
 
           <button
             type="button"
-            onClick={() => scrollToSection('problems')}
+            onClick={() => scrollToSection("problems")}
             className="btn-cyber-secondary w-full px-8 py-4 text-sm sm:w-auto"
           >
             Explore Problem Statements
@@ -178,13 +162,18 @@ export default function Hero({ onRegisterClick }) {
           transition={{ duration: 0.6, delay: 0.52 }}
           className="mt-12 w-full"
         >
-          <CountdownTimer startISO={dates.eventStartISO} endISO={dates.eventEndISO} />
+          <CountdownTimer
+            startISO={dates.eventStartISO}
+            endISO={dates.eventEndISO}
+            isTBA={dates.countdownTBA}
+            placeholder={dates.countdownPlaceholder}
+          />
         </motion.div>
 
         {/* Scroll Indicator */}
         <motion.button
           type="button"
-          onClick={() => scrollToSection('about')}
+          onClick={() => scrollToSection("about")}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.8 }}

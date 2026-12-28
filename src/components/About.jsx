@@ -140,7 +140,7 @@ export default function About() {
             <div>
               <div className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-crimson-glow">
                 <Building2 className="h-4 w-4" />
-                <span>Event Snapshot</span>
+                <span>Event Info</span>
               </div>
 
               <dl className="divide-y divide-white/10">

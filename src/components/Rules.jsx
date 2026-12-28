@@ -22,7 +22,7 @@ export default function Rules() {
           description="Mandatory policies governing team eligibility, development ethics, submissions, judging criteria, and code of conduct."
         />
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid items-start gap-4 md:grid-cols-2">
           {eventConfig.rules.map((rule, idx) => {
             const isOpen = openIndex === idx;
             return (

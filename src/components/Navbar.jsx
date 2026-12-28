@@ -69,9 +69,6 @@ export default function Navbar({ onRegisterClick }) {
               {eventConfig.identity.eventName}
               <span className="ml-1.5 text-crimson-neon">{eventConfig.identity.year}</span>
             </span>
-            <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-              {eventConfig.identity.edition}
-            </span>
           </div>
         </a>
 

@@ -40,10 +40,10 @@ export default function ProblemStatements({ onRegisterClick }) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             number="02"
-            eyebrow="Encrypted Challenge Vault"
+            eyebrow="Challenge Vault"
             title="Problem"
             highlight="Statements"
-            description="Official challenge statements are kept strictly classified until kickoff — guaranteeing a fair, high-intensity on-campus build sprint."
+            description="Official challenge statements are kept strictly classified until kickoff, guaranteeing a fair, high-intensity on-campus build sprint."
           />
 
           <motion.div
@@ -57,11 +57,6 @@ export default function ProblemStatements({ onRegisterClick }) {
               className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-crimson-neon to-transparent"
               aria-hidden="true"
             />
-
-            <div className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-crimson-neon/50 bg-crimson-neon/15 px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-crimson-glow">
-              <Lock className="h-3.5 w-3.5" />
-              <span>{reveal?.badge || 'CLASSIFIED // ON-SPOT REVEAL'}</span>
-            </div>
 
             <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full border border-crimson-neon/40 bg-void/90 text-crimson-neon shadow-neon-md">
               <ShieldAlert className="h-10 w-10" />
@@ -139,7 +134,7 @@ export default function ProblemStatements({ onRegisterClick }) {
           <div className="flex items-center gap-2 font-mono">
             <Sparkles className="h-4 w-4 shrink-0 text-crimson-neon" />
             <span>
-              SAMPLE CONTENT — Replace or add unlimited problem statements inside{' '}
+              SAMPLE CONTENT: Replace or add unlimited problem statements inside{' '}
               <code className="rounded bg-void px-1.5 py-0.5 text-crimson-glow">
                 eventConfig.problemStatements
               </code>

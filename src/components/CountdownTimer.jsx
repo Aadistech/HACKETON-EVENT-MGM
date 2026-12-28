@@ -5,10 +5,16 @@ function pad(num) {
   return String(num).padStart(2, '0');
 }
 
-export default function CountdownTimer({ startISO, endISO, compact = false }) {
+export default function CountdownTimer({
+  startISO,
+  endISO,
+  compact = false,
+  isTBA = false,
+  placeholder,
+}) {
   const { phase, days, hours, minutes, seconds } = useCountdown(startISO, endISO);
 
-  if (phase === 'ended') {
+  if (!isTBA && phase === 'ended') {
     return (
       <div className="glass-panel-red clip-corner mx-auto max-w-xl px-6 py-5 text-center">
         <div className="font-mono text-xs uppercase tracking-[0.25em] text-crimson-glow">
@@ -24,23 +30,31 @@ export default function CountdownTimer({ startISO, endISO, compact = false }) {
     );
   }
 
-  const units = [
-    { label: 'Days', value: pad(days) },
-    { label: 'Hours', value: pad(hours) },
-    { label: 'Minutes', value: pad(minutes) },
-    { label: 'Seconds', value: pad(seconds) },
-  ];
+  const units = isTBA
+    ? [
+        { label: 'Days', value: placeholder?.days ?? '??' },
+        { label: 'Hours', value: placeholder?.hours ?? '??' },
+        { label: 'Minutes', value: placeholder?.minutes ?? '??' },
+        { label: 'Seconds', value: placeholder?.seconds ?? '??' },
+      ]
+    : [
+        { label: 'Days', value: pad(days) },
+        { label: 'Hours', value: pad(hours) },
+        { label: 'Minutes', value: pad(minutes) },
+        { label: 'Seconds', value: pad(seconds) },
+      ];
 
-  const statusText =
-    phase === 'live'
-      ? 'HACKATHON IS LIVE — TIME REMAINING'
+  const statusText = isTBA
+    ? 'COUNTDOWN TO KICKOFF'
+    : phase === 'live'
+      ? 'HACKATHON IS LIVE: TIME REMAINING'
       : 'COUNTDOWN TO KICKOFF';
 
   return (
     <div className="w-full" aria-live="polite" aria-label={statusText}>
       <div className="mb-3 flex items-center justify-center gap-2 font-mono text-[11px] uppercase tracking-[0.24em] text-muted">
         <Radio
-          className={`h-3.5 w-3.5 text-crimson-neon ${phase === 'live' ? 'animate-pulse' : ''}`}
+          className={`h-3.5 w-3.5 text-crimson-neon ${!isTBA && phase === 'live' ? 'animate-pulse' : ''}`}
         />
         <span>{statusText}</span>
       </div>

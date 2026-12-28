@@ -1,22 +1,26 @@
-import { Component, useCallback, useEffect, useState } from 'react';
-import { MotionConfig } from 'framer-motion';
-import { GOOGLE_FORM_URL, eventConfig, isConfiguredUrl } from './config/eventConfig';
-import CyberBackground from './components/CyberBackground';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import ProblemStatements from './components/ProblemStatements';
-import Registration from './components/Registration';
-import Schedule from './components/Schedule';
-import Prizes from './components/Prizes';
-import Rules from './components/Rules';
-import Downloads from './components/Downloads';
-import Sponsors from './components/Sponsors';
-import Gallery from './components/Gallery';
-import FAQ from './components/FAQ';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-import LinkNoticeModal from './components/LinkNoticeModal';
+import { Component, useCallback, useEffect, useState } from "react";
+import { MotionConfig } from "framer-motion";
+import {
+  GOOGLE_FORM_URL,
+  eventConfig,
+  isConfiguredUrl,
+} from "./config/eventConfig";
+import CyberBackground from "./components/CyberBackground";
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import ProblemStatements from "./components/ProblemStatements";
+import Registration from "./components/Registration";
+import Schedule from "./components/Schedule";
+import Prizes from "./components/Prizes";
+import Rules from "./components/Rules";
+import Downloads from "./components/Downloads";
+import Sponsors from "./components/Sponsors";
+import Gallery from "./components/Gallery";
+import FAQ from "./components/FAQ";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
+import LinkNoticeModal from "./components/LinkNoticeModal";
 
 class ErrorBoundary extends Component {
   constructor(props) {
@@ -36,8 +40,8 @@ class ErrorBoundary extends Component {
             Interface Recovery Mode
           </h1>
           <p className="mt-2 max-w-md text-sm text-muted">
-            Something unexpected occurred while rendering the hackathon portal. Please reload the
-            page.
+            Something unexpected occurred while rendering the hackathon portal.
+            Please reload the page.
           </p>
           <button
             type="button"
@@ -58,30 +62,33 @@ export default function App() {
 
   // Sync document title from centralized configuration
   useEffect(() => {
-    document.title = `${eventConfig.identity.eventName} ${eventConfig.identity.year} — ${eventConfig.identity.tagline}`;
+    document.title = `${eventConfig.identity.eventName} ${eventConfig.identity.year} | ${eventConfig.identity.tagline}`;
   }, []);
 
-  const openExternalOrNotice = useCallback(({ title, url, configKey, message }) => {
-    if (isConfiguredUrl(url)) {
-      window.open(url, '_blank', 'noopener,noreferrer');
-      return;
-    }
-    setNotice({
-      title: `${title} Link Not Configured Yet`,
-      message:
-        message ||
-        `This button is wired to your central configuration file. Replace the placeholder value ("${url}") with the live URL to activate instant external redirection in a new tab.`,
-      configKey,
-    });
-  }, []);
+  const openExternalOrNotice = useCallback(
+    ({ title, url, configKey, message }) => {
+      if (isConfiguredUrl(url)) {
+        window.open(url, "_blank", "noopener,noreferrer");
+        return;
+      }
+      setNotice({
+        title: `${title} Link Not Configured Yet`,
+        message:
+          message ||
+          `This button is wired to your central configuration file. Replace the placeholder value ("${url}") with the live URL to activate instant external redirection in a new tab.`,
+        configKey,
+      });
+    },
+    [],
+  );
 
   const handleRegisterClick = useCallback(() => {
     openExternalOrNotice({
-      title: 'Team Registration (Google Form)',
+      title: "Team Registration (Google Form)",
       url: GOOGLE_FORM_URL,
       configKey: 'export const GOOGLE_FORM_URL = "ADD_GOOGLE_FORM_LINK_HERE";',
       message:
-        'All Register buttons across this site point to the single centralized GOOGLE_FORM_URL constant. No fake form is submitted — once you paste your live Google Form link, every registration button will open it directly in a new tab.',
+        "All Register buttons across this site point to the single centralized GOOGLE_FORM_URL constant. No fake form is submitted — once you paste your live Google Form link, every registration button will open it directly in a new tab.",
     });
   }, [openExternalOrNotice]);
 

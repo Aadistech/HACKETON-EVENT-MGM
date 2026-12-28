@@ -1,11 +1,12 @@
-import { ArrowUp, ArrowUpRight, Mail, Phone } from 'lucide-react';
-import { eventConfig } from '../config/eventConfig';
+import { ArrowUp, ArrowUpRight, Mail, Phone } from "lucide-react";
+import { eventConfig } from "../config/eventConfig";
+import SocialIcon from "./SocialIcon";
 
 export default function Footer({ onRegisterClick, onExternalLinkClick }) {
   const { identity, navigation, contact, footer } = eventConfig;
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -28,7 +29,7 @@ export default function Footer({ onRegisterClick, onExternalLinkClick }) {
               )}
               <div>
                 <div className="font-display text-lg font-bold uppercase text-white">
-                  {identity.eventName}{' '}
+                  {identity.eventName}{" "}
                   <span className="text-crimson-neon">{identity.year}</span>
                 </div>
                 <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
@@ -37,7 +38,9 @@ export default function Footer({ onRegisterClick, onExternalLinkClick }) {
               </div>
             </div>
 
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">{footer.blurb}</p>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
+              {footer.blurb}
+            </p>
 
             <button
               type="button"
@@ -82,7 +85,7 @@ export default function Footer({ onRegisterClick, onExternalLinkClick }) {
                 {contact.email}
               </a>
               <a
-                href={`tel:${contact.phonePrimary.replace(/[^\d+]/g, '')}`}
+                href={`tel:${contact.phonePrimary.replace(/[^\d+]/g, "")}`}
                 className="flex items-center gap-2 text-white/85 transition-colors hover:text-crimson-glow"
               >
                 <Phone className="h-3.5 w-3.5 text-crimson-neon" />
@@ -90,11 +93,13 @@ export default function Footer({ onRegisterClick, onExternalLinkClick }) {
               </a>
             </div>
 
-            <div className="mt-5 flex flex-wrap gap-2">
+            <div className="mt-5 flex flex-wrap gap-2.5">
               {contact.socials.map((social) => (
                 <button
                   key={social.name}
                   type="button"
+                  title={social.name}
+                  aria-label={social.name}
                   onClick={() =>
                     onExternalLinkClick({
                       title: social.name,
@@ -102,9 +107,9 @@ export default function Footer({ onRegisterClick, onExternalLinkClick }) {
                       configKey: `eventConfig.contact.socials (${social.name})`,
                     })
                   }
-                  className="rounded border border-white/10 bg-charcoal px-2.5 py-1 font-mono text-[11px] text-muted transition-colors hover:border-crimson-neon/50 hover:text-white"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded border border-white/15 bg-charcoal text-muted transition-all hover:border-crimson-neon/60 hover:bg-crimson-neon/10 hover:text-crimson-glow"
                 >
-                  {social.name}
+                  <SocialIcon name={social.name} className="h-4 w-4" />
                 </button>
               ))}
             </div>
@@ -115,15 +120,31 @@ export default function Footer({ onRegisterClick, onExternalLinkClick }) {
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-center sm:flex-row sm:text-left">
           <p className="font-mono text-[11px] text-muted">{footer.copyright}</p>
 
-          <button
-            type="button"
-            onClick={scrollToTop}
-            aria-label="Back to top"
-            className="inline-flex items-center gap-1.5 rounded border border-white/15 bg-charcoal px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-white/80 transition-colors hover:border-crimson-neon/60 hover:text-crimson-glow"
-          >
-            Top
-            <ArrowUp className="h-3.5 w-3.5" />
-          </button>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            {footer.developedBy?.name && (
+              <div className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted">
+                <span>{footer.developedBy.label}</span>
+                <a
+                  href={footer.developedBy.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-crimson-neon transition-colors hover:text-crimson-glow hover:underline"
+                >
+                  {footer.developedBy.name}
+                </a>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={scrollToTop}
+              aria-label="Back to top"
+              className="inline-flex items-center gap-1.5 rounded border border-white/15 bg-charcoal px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-white/80 transition-colors hover:border-crimson-neon/60 hover:text-crimson-glow"
+            >
+              Top
+              <ArrowUp className="h-3.5 w-3.5" />
+            </button>
+          </div>
         </div>
       </div>
     </footer>
