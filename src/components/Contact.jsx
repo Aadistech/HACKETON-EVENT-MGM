@@ -6,6 +6,7 @@ import {
   MapPin,
   Phone,
   Share2,
+  ShieldCheck,
   UserCheck,
   Users,
 } from 'lucide-react';
@@ -218,6 +219,54 @@ export default function Contact({ onExternalLinkClick }) {
                 ))}
               </div>
             </motion.div>
+
+            {/* Admin */}
+            {contact.admins?.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, x: 18 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ delay: 0.14 }}
+                className="glass-panel clip-corner p-6"
+              >
+                <div className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-crimson-glow">
+                  <ShieldCheck className="h-4 w-4" />
+                  <span>Admin</span>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {contact.admins.map((person) => (
+                    <div
+                      key={person.name}
+                      className="rounded border border-white/10 bg-obsidian/80 p-4 transition-colors hover:border-crimson-neon/35"
+                    >
+                      <h4 className="font-heading text-sm font-bold text-white">{person.name}</h4>
+                      <p className="mt-0.5 text-xs text-crimson-glow/90">{person.role}</p>
+                      <div className="mt-3 space-y-1 border-t border-white/10 pt-2.5 font-mono text-[11px]">
+                        {person.email && (
+                          <a
+                            href={`mailto:${person.email}`}
+                            className="flex items-center gap-1.5 text-white/80 hover:text-crimson-glow"
+                          >
+                            <Mail className="h-3 w-3 shrink-0 text-crimson-neon" />
+                            <span className="truncate">{person.email}</span>
+                          </a>
+                        )}
+                        {person.phone && (
+                          <a
+                            href={formatTelHref(person.phone)}
+                            className="flex items-center gap-1.5 text-white/80 hover:text-crimson-glow"
+                          >
+                            <Phone className="h-3 w-3 shrink-0 text-crimson-neon" />
+                            <span>{person.phone}</span>
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            )}
           </div>
         </div>
       </div>

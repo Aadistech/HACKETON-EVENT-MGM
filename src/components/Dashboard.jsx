@@ -1314,6 +1314,42 @@ export default function Dashboard({
                   ))}
                 </div>
               </div>
+
+              {eventConfig.contact.admins?.length > 0 && (
+                <div>
+                  <h2 className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-crimson-glow">
+                    Admin
+                  </h2>
+                  <div className="grid gap-4 md:grid-cols-3">
+                    {eventConfig.contact.admins.map((person) => (
+                      <div key={person.name} className="glass-panel clip-corner-sm p-5">
+                        <h3 className="font-heading text-base font-bold text-white">{person.name}</h3>
+                        <p className="mt-0.5 text-xs text-crimson-glow/90">{person.role}</p>
+                        <div className="mt-3 space-y-1.5 border-t border-white/10 pt-3 font-mono text-xs">
+                          {person.email && (
+                            <a
+                              href={`mailto:${person.email}`}
+                              className="flex items-center gap-2 text-white/80 hover:text-crimson-glow"
+                            >
+                              <Mail className="h-3.5 w-3.5 text-crimson-neon" />
+                              {person.email}
+                            </a>
+                          )}
+                          {person.phone && (
+                            <a
+                              href={`tel:${person.phone.replace(/[^\d+]/g, '')}`}
+                              className="flex items-center gap-2 text-white/80 hover:text-crimson-glow"
+                            >
+                              <Phone className="h-3.5 w-3.5 text-crimson-neon" />
+                              {person.phone}
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           )}
 

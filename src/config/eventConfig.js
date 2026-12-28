@@ -702,6 +702,14 @@ export const eventConfig = {
         phone: "+91 81080 47421",
       },
     ],
+    admins: [
+      {
+        name: "Tejas Shinde",
+        role: "Admin",
+        email: "contact@hexmind.in",
+        phone: "+91 77383 42274",
+      },
+    ],
     socials: [
       {
         name: "Instagram",
