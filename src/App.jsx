@@ -21,6 +21,7 @@ import FAQ from "./components/FAQ";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import LinkNoticeModal from "./components/LinkNoticeModal";
+import LoadingScreen from "./components/LoadingScreen";
 
 class ErrorBoundary extends Component {
   constructor(props) {
@@ -59,6 +60,7 @@ class ErrorBoundary extends Component {
 
 export default function App() {
   const [notice, setNotice] = useState(null);
+  const [showIntro, setShowIntro] = useState(true);
 
   // Sync document title from centralized configuration
   useEffect(() => {
@@ -92,9 +94,14 @@ export default function App() {
     });
   }, [openExternalOrNotice]);
 
+  const handleIntroComplete = useCallback(() => {
+    setShowIntro(false);
+  }, []);
+
   return (
     <ErrorBoundary>
       <MotionConfig reducedMotion="user">
+        {showIntro && <LoadingScreen onComplete={handleIntroComplete} />}
         <div className="relative min-h-screen bg-void text-white">
           <CyberBackground />
 
